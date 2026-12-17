@@ -1,0 +1,289 @@
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #071426;
+  color: white;
+  font-family: Arial, sans-serif;
+  touch-action: none;
+  user-select: none;
+}
+
+button {
+  color: white;
+  border: 1px solid #48baff;
+  border-radius: 12px;
+  padding: 13px 18px;
+  background: linear-gradient(135deg, #123b68, #101c38);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+button:active,
+button.active,
+button.selected {
+  background: linear-gradient(135deg, #087bcb, #5125a9);
+  box-shadow: 0 0 18px #28aaff88;
+}
+
+#rotate {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #071426;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 25px;
+}
+
+#menu {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 20px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 20%, #174e80, transparent 55%),
+    linear-gradient(145deg, #071426, #111b3c 60%, #291448);
+}
+
+#menu h1 {
+  margin: 0;
+  color: #8be5ff;
+  font-size: clamp(26px, 5vw, 46px);
+  letter-spacing: 4px;
+  text-shadow: 0 0 25px #16aaff;
+}
+
+#menu h3 {
+  margin: 8px 0 2px;
+  color: #9bdfff;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+#menu p {
+  color: #c2d8ef;
+}
+
+.options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#heroSelection {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  max-width: 650px;
+}
+
+.hero-option {
+  min-width: 125px;
+  border-width: 2px;
+}
+
+#start {
+  margin-top: 15px;
+  padding: 17px 30px;
+  background: linear-gradient(100deg, #087de2, #7437d7);
+  border: 1px solid #9deaff;
+  box-shadow: 0 0 25px #159cff88;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+#game {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#game button,
+#joystick,
+#aimArea {
+  pointer-events: auto;
+}
+
+#gameCanvas {
+  pointer-events: none;
+}
+
+#topBar {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid #56bfff66;
+  border-radius: 12px;
+  background: #06152bcc;
+  color: #9be4ff;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+#health {
+  position: absolute;
+  top: 65px;
+  left: 15px;
+  width: 180px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #07172ddd;
+  font-size: 12px;
+}
+
+#heroName {
+  display: block;
+  margin-bottom: 6px;
+  color: #9de5ff;
+  font-weight: bold;
+}
+
+.healthBar {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #54202c;
+}
+
+#healthFill {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #22d66c, #a5ff72);
+}
+
+#healthText {
+  display: block;
+  margin-top: 5px;
+}
+
+#joystick {
+  position: absolute;
+  left: 25px;
+  bottom: 25px;
+  width: 125px;
+  height: 125px;
+  border: 2px solid #8adfff99;
+  border-radius: 50%;
+  background: #123d6377;
+  touch-action: none;
+}
+
+#stick {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px;
+  border-radius: 50%;
+  border: 2px solid #c1f3ff;
+  background: #159bdbcc;
+  box-shadow: 0 0 15px #35baff;
+}
+
+#aimArea {
+  position: absolute;
+  right: 0;
+  top: 100px;
+  bottom: 0;
+  width: 48%;
+  touch-action: none;
+}
+
+#buttons {
+  position: absolute;
+  right: 18px;
+  bottom: 22px;
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+}
+
+#buttons button {
+  min-width: 72px;
+  min-height: 55px;
+  padding: 10px;
+  background: #09284ddd;
+}
+
+#fire {
+  border-color: #ff9a72;
+}
+
+#skill {
+  border-color: #bd8cff;
+}
+
+#back {
+  position: absolute;
+  top: 65px;
+  right: 12px;
+  padding: 9px 13px;
+}
+
+@media (orientation: portrait) {
+  #rotate {
+    display: flex;
+  }
+
+  #menu,
+  #game {
+    display: none !important;
+  }
+}
+
+@media (max-height: 430px) {
+  #menu {
+    gap: 5px;
+    padding: 8px;
+  }
+
+  #menu h1 {
+    font-size: 25px;
+  }
+
+  #menu h3 {
+    margin: 3px 0 0;
+  }
+
+  #menu p {
+    margin: 3px;
+  }
+
+  #menu button {
+    padding: 9px 12px;
+  }
+
+  #start {
+    margin-top: 4px;
+  }
+}
