@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#081426">
+<title>Crystal Champions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="rotate">
+  <h2>CRYSTAL CHAMPIONS</h2>
+  <p>Bitte drehe dein iPhone ins Querformat.</p>
+</div>
+
+<div id="menu">
+  <h1>CRYSTAL CHAMPIONS</h1>
+  <p>Wähle deinen Champion.</p>
+
+  <h3>SPIELMODUS</h3>
+  <div class="options">
+    <button data-mode="1" class="active">1 gegen 1</button>
+    <button data-mode="3">3 gegen 3</button>
+    <button data-mode="5">5 gegen 5</button>
+  </div>
+
+  <h3>CHAMPION</h3>
+  <div id="heroSelection"></div>
+
+  <h3>KAMERA</h3>
+  <div class="options">
+    <button data-camera="third" class="active">Third Person</button>
+    <button data-camera="first">Ego-Perspektive</button>
+  </div>
+
+  <button id="start">ARENA BETRETEN</button>
+</div>
+
+<div id="game">
+  <div id="topBar">
+    <span>CRYSTAL CHAMPIONS</span>
+    <span>💎 <span id="coins">0</span></span>
+    <span id="score">0 : 0</span>
+  </div>
+
+  <div id="health">
+    <span id="heroName">Kristall-Ritter</span>
+    <div class="healthBar"><div id="healthFill"></div></div>
+    <span id="healthText">100 / 100</span>
+  </div>
+
+  <div id="joystick">
+    <div id="stick"></div>
+  </div>
+
+  <div id="aimArea"></div>
+
+  <div id="buttons">
+    <button id="fire">SCHUSS</button>
+    <button id="skill">FÄHIGKEIT</button>
+    <button id="switchCamera">KAMERA</button>
+  </div>
+
+  <button id="back">MENÜ</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="heroes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
