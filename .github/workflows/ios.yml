@@ -1,0 +1,26 @@
+
+name: Crystal Champions iOS Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v4
+
+      - name: Node installieren
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Abhängigkeiten installieren
+        run: npm install
+
+      - name: Capacitor installieren
+        run: npm install @capacitor/core @capacitor/ios
+
+      - name: iOS-Projekt erstellen
+        run: npx cap add ios
