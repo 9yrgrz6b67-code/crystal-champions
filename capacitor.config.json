@@ -1,0 +1,7 @@
+
+{
+  "appId": "com.crystalchampions.game",
+  "appName": "Crystal Champions",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}
